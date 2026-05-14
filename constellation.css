@@ -1,0 +1,383 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    height:100vh;
+
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at top,
+    #0d1028,
+    #000000 70%);
+
+    font-family:'Poppins',sans-serif;
+
+    position:relative;
+
+    color:white;
+}
+
+
+/* stars */
+
+.star{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    background:white;
+
+    animation:
+    twinkle 3s infinite alternate,
+    drift 80s linear infinite;
+}
+
+@keyframes twinkle{
+
+    from{
+        opacity:0.2;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+@keyframes drift{
+
+    from{
+        transform:
+        translateY(0px)
+        translateX(0px);
+    }
+
+    to{
+        transform:
+        translateY(-120px)
+        translateX(40px);
+    }
+
+}
+
+
+/* nebula */
+
+.nebula{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(120px);
+
+    opacity:0.22;
+}
+
+.nebula1{
+
+    width:450px;
+    height:450px;
+
+    background:#5f43ff;
+
+    top:5%;
+    left:10%;
+}
+
+.nebula2{
+
+    width:380px;
+    height:380px;
+
+    background:#ff66cc;
+
+    bottom:5%;
+    right:10%;
+}
+
+
+/* famous constellations */
+
+.small-constellation{
+
+    position:absolute;
+
+    width:180px;
+
+    opacity:0.4;
+}
+
+.small-constellation circle{
+
+    fill:white;
+
+    filter:
+    drop-shadow(0 0 6px white);
+}
+
+.small-constellation line{
+
+    stroke:white;
+
+    stroke-width:1;
+
+    opacity:0.5;
+}
+
+.constellation1{
+    top:12%;
+    left:8%;
+}
+
+.constellation2{
+    top:18%;
+    right:10%;
+}
+
+.constellation3{
+    bottom:12%;
+    left:15%;
+}
+
+
+/* KUMUD constellation */
+
+.kumud-svg{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    width:75%;
+
+    transform:
+    translate(-50%,-50%);
+
+    
+
+    z-index:5;
+    animation:
+floatConstellation 8s ease-in-out infinite;
+}
+
+@keyframes floatConstellation{
+
+    0%{
+
+        transform:
+        translate(-50%,-50%)
+        translateY(0px);
+
+    }
+
+    50%{
+
+        transform:
+        translate(-50%,-50%)
+        translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:
+        translate(-50%,-50%)
+        translateY(0px);
+
+    }
+
+}
+
+.kumud-svg circle{
+
+    fill:white;
+
+    filter:
+    drop-shadow(0 0 10px white)
+    drop-shadow(0 0 20px #c9b6ff);
+
+    animation:
+    pulseStar 2s infinite alternate;
+}
+
+.kumud-svg line{
+
+    stroke:white;
+
+    stroke-width:1.5;
+
+    opacity:0.7;
+
+    filter:
+    drop-shadow(0 0 8px white);
+}
+
+@keyframes pulseStar{
+
+    from{
+        opacity:0.5;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+
+/* quote */
+
+.quote{
+
+    position:absolute;
+
+    bottom:90px;
+
+    width:100%;
+
+    text-align:center;
+
+    opacity:0.75;
+
+    font-size:1.1rem;
+
+    letter-spacing:1px;
+}
+
+
+/* back button */
+
+.back-button{
+
+    position:absolute;
+
+    bottom:30px;
+    left:50%;
+
+    transform:
+    translateX(-50%);
+
+    padding:14px 28px;
+
+    border:none;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    color:white;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    transition:0.3s;
+}
+
+.back-button:hover{
+
+    transform:
+    translateX(-50%) scale(1.08);
+
+    box-shadow:
+    0 0 20px rgba(255,255,255,0.2);
+}
+
+.nebula{
+
+    animation:
+    nebulaMove 18s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaMove{
+
+    from{
+
+        transform:
+        translate(0px,0px)
+        scale(1);
+
+    }
+
+    to{
+
+        transform:
+        translate(30px,-20px)
+        scale(1.08);
+
+    }
+
+}
+
+.shooting-star{
+
+    position:absolute;
+
+    top:20%;
+    left:-200px;
+
+    width:180px;
+    height:2px;
+
+    background:
+    linear-gradient(
+        to right,
+        white,
+        transparent
+    );
+
+    opacity:0.7;
+
+    transform:
+    rotate(-25deg);
+
+    animation:
+    shooting 7s linear infinite;
+}
+
+.shooting2{
+
+    top:55%;
+
+    animation-delay:3s;
+}
+
+@keyframes shooting{
+
+    from{
+
+        left:-200px;
+        top:20%;
+
+        opacity:0;
+
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+
+        left:120%;
+
+        top:60%;
+
+        opacity:0;
+    }
+
+}

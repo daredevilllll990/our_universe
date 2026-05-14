@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Notes From My Universe 💌</title>
+
+    <link rel="stylesheet"
+    href="notes.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- stars -->
+
+    <div class="stars"></div>
+
+
+    <!-- floating thoughts -->
+
+    <div class="floating-thought thought1">
+        "you mattered more than you knew 🌙"
+    </div>
+
+    <div class="floating-thought thought2">
+        "still grateful for you ✨"
+    </div>
+
+    <div class="floating-thought thought3">
+        "some people become home"
+    </div>
+
+
+
+    <!-- title -->
+
+    <h1 class="page-title">
+        💌 Notes From My Universe
+    </h1>
+
+
+    <!-- notes container -->
+
+    <div class="notes-container">
+
+        <div class="note-card"
+        onclick="openNote(
+        'I know I messed up sometimes... but never because I cared less. 💖'
+        )">
+
+            Tiny Apology 🌙
+
+        </div>
+
+
+
+        <div class="note-card"
+        onclick="openNote(
+        'You made ordinary moments feel magical to me ✨'
+        )">
+
+            Little Truth ✨
+
+        </div>
+
+
+
+        <div class="note-card"
+        onclick="openNote(
+        'Thank you for existing in my universe. Honestly.'
+        )">
+
+            Gratitude Note 💌
+
+        </div>
+
+
+
+        <div class="note-card"
+        onclick="openNote(
+        'Somehow you became my favorite notification 😭'
+        )">
+
+            Cute Confession 🌷
+
+        </div>
+
+    </div>
+
+
+
+    <!-- popup -->
+
+    <div class="popup hidden"
+    id="popup">
+
+        <div class="popup-content">
+
+            <p id="popupText"></p>
+
+            <button onclick="closePopup()">
+                Close 🌙
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- back button -->
+
+    <button class="back-button"
+    onclick="location.href='universe.html'">
+
+        ← Back To Our Universe
+
+    </button>
+
+
+    <script src="notes.js"></script>
+
+</body>
+</html>

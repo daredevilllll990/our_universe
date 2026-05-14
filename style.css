@@ -1,0 +1,1035 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:'Poppins', sans-serif;
+
+    background:
+    radial-gradient(circle at top,#3b1e54,#12051c);
+
+    color:white;
+}
+
+/* STARS */
+
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    background:url("https://www.transparenttextures.com/patterns/stardust.png");
+
+    opacity:0.5;
+
+    animation:moveStars 60s linear infinite;
+}
+
+@keyframes moveStars{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-1000px);
+    }
+
+}
+
+/* INTRO CARD */
+
+.container{
+
+    position:relative;
+
+    width:95%;
+    max-width:1400px;
+
+    min-height:85vh;
+
+    padding:40px;
+
+    border-radius:30px;
+
+    background:
+    rgba(255,255,255,0.05);
+
+    backdrop-filter:blur(12px);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+    0 0 60px rgba(255,192,203,0.12);
+
+    z-index:2;
+
+    animation:fadeIn 1.5s ease;
+
+    overflow:hidden;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+
+    text-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+p{
+    font-size:1.2rem;
+    line-height:1.8;
+
+    color:#f3d9ff;
+
+    margin-bottom:35px;
+}
+
+button{
+    padding:15px 35px;
+
+    border:none;
+    border-radius:40px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        45deg,
+        #ff8fd8,
+        #c084fc
+    );
+
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+
+    box-shadow:0 0 20px rgba(255,182,193,0.6);
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* HEARTS */
+
+.heart{
+    position:absolute;
+
+    pointer-events:none;
+
+    animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+
+    0%{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+    100%{
+        opacity:0;
+        transform:translateY(-150px) scale(1.8);
+    }
+
+}
+
+/* CURSOR GLOW */
+
+.cursor-glow{
+    position:fixed;
+
+    width:20px;
+    height:20px;
+
+    border-radius:50%;
+
+    background:rgba(255,192,203,0.5);
+
+    filter:blur(10px);
+
+    pointer-events:none;
+
+    z-index:999;
+}
+
+/* MEMORY STARS */
+
+.stars-container{
+    display:flex;
+
+    justify-content:center;
+    gap:25px;
+
+    margin:30px 0;
+
+    flex-wrap:wrap;
+}
+
+.memory-star{
+    font-size:2rem;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    animation: twinkle 2s infinite alternate;
+}
+
+.memory-star:hover{
+    transform:scale(1.3);
+
+    text-shadow:0 0 20px white;
+}
+
+@keyframes twinkle{
+
+    from{
+        opacity:0.5;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+/* POPUP */
+
+#memoryPopup{
+
+    margin-top:20px;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    color:#ffdff7;
+
+    min-height:80px;
+
+    opacity:0;
+
+    transition:0.5s;
+}
+
+.showPopup{
+    opacity:1 !important;
+}
+
+/* FLOATING MEMORIES */
+
+.floating-memory{
+    position:absolute;
+
+    color:rgba(255,255,255,0.18);
+
+    font-size:0.95rem;
+
+    pointer-events:none;
+
+    animation: floatMemory 8s ease-in-out infinite;
+
+    text-shadow:0 0 10px rgba(255,255,255,0.2);
+}
+
+/* individual positions */
+
+.memory1{
+    top:18%;
+    left:10%;
+}
+
+.memory2{
+    top:25%;
+    right:12%;
+}
+
+.memory3{
+    bottom:18%;
+    left:18%;
+}
+
+/* floating movement */
+
+@keyframes floatMemory{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+/* CONSTELLATION SCENE */
+
+.constellation-scene{
+    position:relative;
+
+    width:100%;
+    height:400px;
+
+    margin-top:20px;
+}
+
+/* stars */
+
+.constellation-star{
+    position:absolute;
+
+    width:14px;
+    height:14px;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+    0 0 20px white,
+    0 0 40px #ffd6ff;
+
+    animation: pulse 2s infinite alternate;
+}
+
+/* positions */
+
+.star1{
+    top:60px;
+    left:80px;
+}
+
+.star2{
+    top:120px;
+    left:180px;
+}
+
+.star3{
+    top:70px;
+    left:300px;
+}
+
+.star4{
+    top:180px;
+    left:390px;
+}
+
+.star5{
+    top:260px;
+    left:250px;
+}
+
+/* lines */
+
+.line{
+    position:absolute;
+
+    height:2px;
+
+    background:rgba(255,255,255,0.5);
+
+    transform-origin:left;
+
+    animation: growLine 2s forwards;
+}
+
+/* line positions */
+
+.line1{
+    width:120px;
+
+    top:68px;
+    left:88px;
+
+    transform:rotate(25deg);
+}
+
+.line2{
+    width:135px;
+
+    top:125px;
+    left:185px;
+
+    transform:rotate(-18deg);
+}
+
+.line3{
+    width:145px;
+
+    top:85px;
+    left:305px;
+
+    transform:rotate(45deg);
+}
+
+.line4{
+    width:160px;
+
+    top:190px;
+    left:255px;
+
+    transform:rotate(140deg);
+}
+
+/* text */
+
+.constellation-text{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    text-align:center;
+
+    font-size:3rem;
+
+    opacity:0;
+
+    animation:fadeConstellation 3s forwards;
+
+    animation-delay:2s;
+
+    text-shadow:
+    0 0 20px white,
+    0 0 40px #ffb3ff;
+}
+
+/* animations */
+
+@keyframes pulse{
+
+    from{
+        transform:scale(1);
+    }
+
+    to{
+        transform:scale(1.3);
+    }
+
+}
+
+@keyframes growLine{
+
+    from{
+        transform:scaleX(0);
+    }
+
+    to{
+        transform:scaleX(1);
+    }
+
+}
+
+@keyframes fadeConstellation{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* FULLSCREEN SPACE SCENE */
+
+.space-scene{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at center,
+    #2b1240,
+    #090010);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+/* tiny stars */
+
+.stars-bg{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:url("https://www.transparenttextures.com/patterns/stardust.png");
+
+    opacity:0.4;
+
+    animation: moveStars 80s linear infinite;
+}
+
+/* constellation container */
+
+.constellation{
+    position:relative;
+
+    width:700px;
+    height:400px;
+}
+
+/* stars */
+
+.const-star{
+
+    position:absolute;
+
+    width:16px;
+    height:16px;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+    0 0 20px white,
+    0 0 50px #ffccff;
+
+    animation:
+    pulseStar 2s infinite alternate;
+}
+
+/* positions */
+
+.s1{
+    top:60px;
+    left:80px;
+}
+
+.s2{
+    top:140px;
+    left:220px;
+}
+
+.s3{
+    top:90px;
+    left:380px;
+}
+
+.s4{
+    top:220px;
+    left:520px;
+}
+
+.s5{
+    top:300px;
+    left:300px;
+}
+
+/* lines */
+
+.const-line{
+
+    position:absolute;
+
+    height:2px;
+
+    background:rgba(255,255,255,0.5);
+
+    transform-origin:left;
+
+    animation:
+    lineGrow 2s forwards;
+}
+
+/* line positions */
+
+.l1{
+    width:160px;
+
+    top:68px;
+    left:90px;
+
+    transform:rotate(28deg);
+}
+
+.l2{
+    width:180px;
+
+    top:148px;
+    left:230px;
+
+    transform:rotate(-20deg);
+}
+
+.l3{
+    width:190px;
+
+    top:98px;
+    left:390px;
+
+    transform:rotate(42deg);
+}
+
+.l4{
+    width:210px;
+
+    top:230px;
+    left:310px;
+
+    transform:rotate(155deg);
+}
+
+/* text */
+
+.space-text{
+
+    margin-top:30px;
+
+    font-size:5rem;
+
+    opacity:0;
+
+    animation:
+    fadeText 3s forwards;
+
+    animation-delay:2s;
+
+    text-shadow:
+    0 0 20px white,
+    0 0 60px #ffb3ff;
+}
+
+.space-subtext{
+
+    margin-top:10px;
+
+    font-size:1.2rem;
+
+    color:#e8cfff;
+
+    opacity:0;
+
+    animation:
+    fadeText 3s forwards;
+
+    animation-delay:3s;
+}
+
+/* animations */
+
+@keyframes pulseStar{
+
+    from{
+        transform:scale(1);
+    }
+
+    to{
+        transform:scale(1.35);
+    }
+
+}
+
+@keyframes lineGrow{
+
+    from{
+        transform:scaleX(0);
+    }
+
+    to{
+        transform:scaleX(1);
+    }
+
+}
+
+@keyframes fadeText{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* HUB */
+
+.hub-subtitle{
+    margin-bottom:30px;
+}
+
+/* nav */
+
+.hub-nav{
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:15px;
+
+    margin-bottom:30px;
+}
+
+/* buttons */
+
+.hub-btn{
+
+    padding:12px 20px;
+
+    border-radius:30px;
+
+    border:none;
+
+    cursor:pointer;
+
+    font-size:0.95rem;
+
+    background:
+    rgba(255,255,255,0.1);
+
+    color:white;
+
+    backdrop-filter:blur(10px);
+
+    border:
+    1px solid rgba(255,255,255,0.1);
+
+    transition:0.3s;
+}
+
+.hub-btn:hover{
+
+    transform:
+    translateY(-4px) scale(1.05);
+
+    background:
+    rgba(255,255,255,0.18);
+
+    box-shadow:
+    0 0 20px rgba(255,192,203,0.25);
+}
+
+/* content area */
+
+#contentArea{
+
+    position:absolute;
+
+    top:55%;
+    left:50%;
+
+    transform:
+    translate(-50%,-50%);
+
+    width:500px;
+
+    min-height:260px;
+
+    padding:40px;
+
+    border-radius:28px;
+
+    text-align:center;
+
+    background:
+    rgba(25,15,40,0.82);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(18px);
+
+    transition:0.4s;
+
+    z-index:4;
+
+    box-shadow:
+    0 0 35px rgba(0,0,0,0.25);
+}
+#contentArea h2{
+    margin-bottom:20px;
+}
+
+.default-message{
+    opacity:0.7;
+}
+
+/* HUB TITLE */
+
+.hub-title{
+
+    text-align:center;
+
+    font-size:4rem;
+
+    margin-top:10px;
+
+    margin-bottom:20px;
+
+    text-shadow:
+    0 0 15px rgba(255,255,255,0.25);
+
+    position:absolute;
+
+    top:30px;
+
+    width:100%;
+
+    z-index:5;
+}
+
+.hub-subtitle{
+
+    position:absolute;
+
+    top:130px;
+
+    width:100%;
+
+    text-align:center;
+
+    opacity:0.8;
+
+    z-index:5;
+}
+
+/* FLOATING BUTTONS */
+
+.floating-btn{
+
+    position:absolute;
+
+    padding:14px 24px;
+
+    border:none;
+    min-width:170px;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    color:white;
+    z-index:2;
+    font-size:1rem;
+
+    backdrop-filter:blur(10px);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    transition:0.3s;
+
+    animation:
+    floatButton 5s ease-in-out infinite;
+}
+
+.floating-btn:hover{
+
+    transform:
+    scale(1.08);
+
+    background:
+    rgba(255,255,255,0.16);
+
+    box-shadow:
+    0 0 25px rgba(255,192,203,0.25);
+}
+
+/* positions */
+
+/* ORBIT POSITIONS */
+
+.notes-btn{
+    top:32%;
+    left:18%;
+}
+
+.messages-btn{
+    top:55%;
+    left:12%;
+}
+
+.jokes-btn{
+    bottom:18%;
+    left:22%;
+}
+
+.pictures-btn{
+    top:32%;
+    right:18%;
+}
+
+.constellation-btn{
+    top:55%;
+    right:12%;
+}
+
+.love-btn{
+    bottom:18%;
+    right:22%;
+}
+
+.song-btn{
+    bottom:8%;
+    left:50%;
+
+    transform:translateX(-50%);
+}
+
+/* FLOATING ANIMATION */
+
+@keyframes floatButton{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+/* CONTENT AREA */
+
+#contentArea{
+
+    position:absolute;
+
+    top:52%;
+    left:50%;
+
+    transform:
+    translate(-50%,-50%);
+
+    width:520px;
+
+    min-height:280px;
+
+    padding:45px;
+
+    border-radius:30px;
+
+    text-align:center;
+
+    background:
+    rgba(20,12,35,0.88);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(18px);
+
+    transition:0.4s;
+
+    z-index:4;
+
+    box-shadow:
+    0 0 40px rgba(0,0,0,0.35);
+}
+
+#contentArea h2{
+    margin-bottom:20px;
+}
+
+.default-message{
+    opacity:0.75;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+
+    margin-top:35px;
+
+    padding:14px 28px;
+
+    border:none;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    color:white;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    border:
+    1px solid rgba(255,255,255,0.1);
+
+    backdrop-filter:blur(10px);
+
+    transition:0.3s;
+}
+
+.back-btn:hover{
+
+    transform:scale(1.08);
+
+    background:
+    rgba(255,255,255,0.16);
+
+    box-shadow:
+    0 0 20px rgba(255,192,203,0.2);
+}
